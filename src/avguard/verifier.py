@@ -8,7 +8,7 @@ class Verifier:
     def __init__(self, field):
         self.field = field
         self.vec = TfidfVectorizer(ngram_range=(1, 2), min_df=3, max_features=60000, sublinear_tf=True)
-        self.clf = LogisticRegression(max_iter=300, C=10.0)
+        self.clf = LogisticRegression(max_iter=400, C=4.0, solver="saga", random_state=0)
 
     def fit(self, texts, labels):
         self.clf.fit(self.vec.fit_transform(texts), labels); return self

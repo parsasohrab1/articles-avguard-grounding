@@ -1,4 +1,9 @@
 numpy
 scikit-learn
+scipy
+matplotlib
 access-parser
+python-docx
+torch
+transformers
 pytest
