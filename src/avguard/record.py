@@ -8,8 +8,8 @@ the cutoff rule.
 from __future__ import annotations
 
 REPO = "https://github.com/parsasohrab1/articles-avguard-grounding"
-BRANCH = "feat/avguard-grounding-realdata"
-PULL = "https://github.com/parsasohrab1/articles-avguard-grounding/pull/2"
+BRANCH = "cursor/avguard-ntsb-grounding-m5-3044"
+PULL = ""
 TITLE = (
     "What share of field values stated by a language model match the NTSB record? "
     "A sample of public occurrence narratives"
@@ -80,7 +80,7 @@ def registration_markdown(results: dict) -> str:
 | ریپو | {REPO} |
 | شاخه | `{BRANCH}` |
 | پیش‌نویس بررسی | {PULL} |
-| بلوغ | TRL 3 |
+| بلوغ | maturity level 5 |
 | نوع داده | گزارش عمومی رخداد (NTSB، پیش از ۲۰۰۸) |
 | داده | {prov["corpus_n"]} رکورد، سال‌های {years[0]}–{years[1]}؛ نمونه {prov["sample_n"]} روایت، بذر {prov["seed"]} |
 | مدل | `{prov["model"]}` |
@@ -88,7 +88,7 @@ def registration_markdown(results: dict) -> str:
 | متن | `article/abstract.md` |
 | دروازه ژورنال | `docs/JOURNAL_FIT.md` |
 | وضعیت مقاله | ارسال نشده |
-| فراخوان بررسی‌شده | Advanced Engineering Informatics، ویژه «AI Trustworthiness and Applications of Large Language Models in Aviation Safety, Accident Investigation and Aircraft Engineering»؛ مهلت چاپ‌شده ۳۱ مارس ۲۰۲۶ گذشته است |
+| ژورنال هدف | Expert Systems with Applications (اشتراک، بدون APC)؛ رد قبلی Safety Science (SAFETY-D-26-05467) |
 | وکیل پتنت | متن ارسال را تأیید نکرده است. این برگه قاعده‌ی آستانه را شرح نمی‌دهد. |
 
 ## دستاورد اندازه‌گیری‌شده

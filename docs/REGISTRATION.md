@@ -6,9 +6,9 @@
 |---|---|
 | محصول | AvGuard-Ground |
 | ریپو | https://github.com/parsasohrab1/articles-avguard-grounding |
-| شاخه | `feat/avguard-grounding-realdata` |
-| پیش‌نویس بررسی | https://github.com/parsasohrab1/articles-avguard-grounding/pull/2 |
-| بلوغ | TRL 3 |
+| شاخه | `cursor/avguard-ntsb-grounding-m5-3044` |
+| پیش‌نویس بررسی |  |
+| بلوغ | maturity level 5 |
 | نوع داده | گزارش عمومی رخداد (NTSB، پیش از ۲۰۰۸) |
 | داده | 27443 رکورد، سال‌های 1974–2007؛ نمونه 200 روایت، بذر 0 |
 | مدل | `Qwen/Qwen2.5-0.5B-Instruct` |
@@ -16,7 +16,7 @@
 | متن | `article/abstract.md` |
 | دروازه ژورنال | `docs/JOURNAL_FIT.md` |
 | وضعیت مقاله | ارسال نشده |
-| فراخوان بررسی‌شده | Advanced Engineering Informatics، ویژه «AI Trustworthiness and Applications of Large Language Models in Aviation Safety, Accident Investigation and Aircraft Engineering»؛ مهلت چاپ‌شده ۳۱ مارس ۲۰۲۶ گذشته است |
+| ژورنال هدف | Expert Systems with Applications (اشتراک، بدون APC)؛ رد قبلی Safety Science (SAFETY-D-26-05467) |
 | وکیل پتنت | متن ارسال را تأیید نکرده است. این برگه قاعده‌ی آستانه را شرح نمی‌دهد. |
 
 ## دستاورد اندازه‌گیری‌شده

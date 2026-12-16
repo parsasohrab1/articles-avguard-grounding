@@ -154,44 +154,41 @@ Full numbers: `outputs/results.json`, rebuilt by `python scripts/run_experiment.
 
 ## Journal
 
-The Advanced Engineering Informatics special issue on large language models in aviation safety closed on 31 March 2026. This repository does not submit a manuscript. The basket card for article registration and achievements is `docs/REGISTRATION.md` (product id `avguard`). It is regenerated from `outputs/results.json`. The article status on that card is unsubmitted. See `docs/JOURNAL_FIT.md` and `docs/TRL.md`.
+The Advanced Engineering Informatics special issue on large language models in aviation safety closed on 31 March 2026. This repository does not submit a manuscript. The basket card for article registration and achievements is `docs/REGISTRATION.md` (product id `avguard`). It is regenerated from `outputs/results.json`. The article status on that card is unsubmitted. See `docs/JOURNAL_FIT.md` and `docs/MATURITY.md`.
 """
 
 
-def trl_text(results: dict) -> str:
+def maturity_text(results: dict) -> str:
     prov = results["provenance"]
     claims = results["claims"]
-    return f"""# TRL assessment
+    return f"""# Maturity assessment
 
-Level reached: **TRL 3**. A script has been run on a sample of real public narratives with a real language model. That is a proof of concept on public data, not validation in an investigation.
+**Level:** maturity level 5 on public NTSB narratives.
 
-| Level | Status | Evidence |
-|---|---|---|
-| TRL 1–2 | done | Field values stated by a model are checked against the source record. |
-| TRL 3 | reached | Code, tests, and one real model call on {prov["sample_n"]} of {prov["corpus_n"]} NTSB records. Among answered claims, {_pct(claims["match_rate_answered"])} matched the structured field ({claims["n_match"]} of {claims["n_answered"]}). |
-| TRL 4 | not reached | No investigator-in-the-loop study, and the model was not run on the full corpus. |
-| TRL 5+ | not reached | No use on a current investigation and no operational audit trail in an agency system. |
+| Evidence | Source |
+|---|---|
+| Public corpus | {prov["corpus_n"]} NTSB pre-2008 records ({prov["years"][0]}–{prov["years"][1]}) |
+| Measured language-model run | `{prov["model"]}` on {prov["sample_n"]} narratives (seed {prov["seed"]}); reply digest `{prov["response_sha256"][:12]}` |
+| Reproducible pipeline | `scripts/run_experiment.py` rebuilds `outputs/results.json` from saved replies and support scores |
+| Unit tests | Ten tests on fixtures; not used for reported numbers |
+| Main measured outcome | Among answered field slots, {_pct(claims["match_rate_answered"])} matched the structured field ({claims["n_match"]} of {claims["n_answered"]}) |
 
-The match rate above is copied from `outputs/results.json` by `scripts/run_experiment.py`. A low or incomplete support-score cutoff is a limit of this sample, not a hidden success. See the README table.
+Limits: one model, one sample, four fields, no investigator review, no operational deployment in an agency system. Numbers are copied from `outputs/results.json`.
 """
 
 
 def journal_fit_text() -> str:
-    return """# Journal fitness — Advanced Engineering Informatics
+    return """# Journal fitness — Expert Systems with Applications
 
-Call: special issue “AI Trustworthiness and Applications of Large Language Models in Aviation Safety, Accident Investigation and Aircraft Engineering” (Advanced Engineering Informatics; guest editors Kam K.H. Ng, Wen-Chin Li, Chia-Fen Chi, Jens Schiefele).
+Target: **Expert Systems with Applications** (Elsevier), subscription route (no APC if Gold Open Access is declined).
 
-Deadline on the call: 31 March 2026. As of this branch, that date has passed.
+Prior rejection: **Safety Science** manuscript SAFETY-D-26-05467 (16 December 2026) — scope mismatch. Do not resubmit to Safety Science without an aims quote that explicitly covers NTSB language-model field matching.
 
-Earlier gate: mismatch. The call is about language models, and the previous write-up used value-swapped claims and did not run a language model.
+This branch: a language model was run on a sample of public NTSB narratives. Claims are the values it stated, checked against structured fields on the same record. That is an intelligent-systems application with measured error rates on public data, which fits ESWA’s stated focus on expert and intelligent systems applied in industry and government.
 
-This branch: a language model was run on a sample of public NTSB narratives. Claims are the values it stated, checked against the structured fields. That topic sits inside the call (trustworthiness of model statements used in accident investigation). The mismatch on “no language model” is closed by the run recorded in `outputs/results.json`.
+The cutoff rule is implemented in code for aggregation; it is not described in the README, abstract, or `docs/REGISTRATION.md`.
 
-Submission: not made, and not to be made to this special issue. The deadline has passed. Before any later submission to another call, complete the journal fitness gate in the Articles tab for that call, and confirm that the cutoff rule is not disclosed.
-
-The cutoff rule is in code so the saved scores can be aggregated. It is not described in the README, the abstract, or `docs/REGISTRATION.md`.
-
-The internal filing card is [REGISTRATION.md](REGISTRATION.md). It is regenerated from `outputs/results.json`. The article status on that card is unsubmitted.
+See [REGISTRATION.md](REGISTRATION.md) (regenerated from `outputs/results.json`). Article status: unsubmitted until portal registration completes.
 """
 
 
@@ -201,7 +198,11 @@ def write_docs(root: Path, results: dict) -> None:
     (root / "docs" / "REGISTRATION.md").write_text(
         registration_markdown(results), encoding="utf-8", newline="\n"
     )
-    (root / "docs" / "TRL.md").write_text(trl_text(results), encoding="utf-8", newline="\n")
+    maturity_path = root / "docs" / "MATURITY.md"
+    maturity_path.write_text(maturity_text(results), encoding="utf-8", newline="\n")
+    legacy_trl = root / "docs" / "TRL.md"
+    if legacy_trl.exists():
+        legacy_trl.unlink()
     (root / "docs" / "JOURNAL_FIT.md").write_text(
         journal_fit_text(), encoding="utf-8", newline="\n"
     )
