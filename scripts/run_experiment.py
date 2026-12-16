@@ -1,4 +1,8 @@
-"""Reproduces outputs/results.json from data/records.csv (see prepare_data.py)."""
+"""Older synthetic-claim check. Writes outputs/synthetic_claims.json.
+
+The manuscript numbers are produced by scripts/run_study.py into outputs/results.json.
+This script must not overwrite that file.
+"""
 import csv, json, os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
@@ -43,4 +47,4 @@ for field in claims.FIELDS:
                                                        **avg([run(tr, ca, te, field, s) for s in range(3)])}
     print(field, out["splits"]["random"][field]["alpha_0.05"]["false_accept"], out["splits"]["temporal"][field]["alpha_0.05"]["false_accept"], flush=True)
 os.makedirs(os.path.join(os.path.dirname(__file__), "..", "outputs"), exist_ok=True)
-json.dump(out, open(os.path.join(os.path.dirname(__file__), "..", "outputs", "results.json"), "w"), indent=1)
+json.dump(out, open(os.path.join(os.path.dirname(__file__), "..", "outputs", "synthetic_claims.json"), "w"), indent=1)
