@@ -7,7 +7,7 @@
 | محصول | AvGuard-Ground |
 | ریپو | https://github.com/parsasohrab1/articles-avguard-grounding |
 | شاخه | `cursor/avguard-ntsb-grounding-m5-3044` |
-| پیش‌نویس بررسی |  |
+| پیش‌نویس بررسی | https://github.com/parsasohrab1/articles-avguard-grounding/pull/3 |
 | بلوغ | maturity level 5 |
 | نوع داده | گزارش عمومی رخداد (NTSB، پیش از ۲۰۰۸) |
 | داده | 27443 رکورد، سال‌های 1974–2007؛ نمونه 200 روایت، بذر 0 |

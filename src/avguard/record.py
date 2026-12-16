@@ -9,7 +9,7 @@ from __future__ import annotations
 
 REPO = "https://github.com/parsasohrab1/articles-avguard-grounding"
 BRANCH = "cursor/avguard-ntsb-grounding-m5-3044"
-PULL = ""
+PULL = "https://github.com/parsasohrab1/articles-avguard-grounding/pull/3"
 TITLE = (
     "What share of field values stated by a language model match the NTSB record? "
     "A sample of public occurrence narratives"
