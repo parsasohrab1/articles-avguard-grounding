@@ -160,9 +160,8 @@ def main():
                     local.complete(row["narrative"]) if local else complete(row["narrative"], key)
                 )
             except Exception as exc:
-                model = local.name if local else "api"
-                raw = ""
-                print("fail", row["ev_id"], type(exc).__name__, flush=True)
+                print("fail", row["ev_id"], type(exc).__name__, "not written; retry later", flush=True)
+                continue
             handle.write(
                 json.dumps({"ev_id": row["ev_id"], "model": model, "raw": raw}, ensure_ascii=False)
                 + "\n"

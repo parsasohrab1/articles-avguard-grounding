@@ -3,6 +3,7 @@ from avguard.llm_audit import (
     field_counts,
     label_claims,
     normalize_value,
+    parse_reply,
     support_report,
 )
 
@@ -11,8 +12,13 @@ def test_normalize_known_codes_and_unknown():
     assert normalize_value("injury", "fatal") == "FATL"
     assert normalize_value("weather", "VMC") == "VMC"
     assert normalize_value("light", "Night") == "night"
-    assert normalize_value("midair", "maybe") == "unknown"
+    assert normalize_value("midair", "maybe") == "maybe"
     assert normalize_value("injury", None) == "unknown"
+
+
+def test_normalize_direct_code_counts_as_answered():
+    assert normalize_value("weather", "imc") == "IMC"
+    assert normalize_value("injury", "MINR") == "MINR"
 
 
 def test_claims_from_fenced_json():
@@ -22,6 +28,14 @@ def test_claims_from_fenced_json():
     rows = claims_from_reply(raw)
     assert [r["value"] for r in rows] == ["MINR", "IMC", "day", "no"]
     assert all(r["answered"] for r in rows)
+
+
+def test_parse_loose_object_json():
+    raw = '{ summary: "x", injury: "MINR", weather: "VMC", light: "day", midair: "no" }'
+    assert parse_reply(raw) is not None
+    rows = claims_from_reply(raw)
+    assert rows[0]["value"] == "MINR"
+    assert rows[0]["answered"]
 
 
 def test_unparseable_reply_abstains():

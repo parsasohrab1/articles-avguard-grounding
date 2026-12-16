@@ -178,13 +178,13 @@ Limits: one model, one sample, four fields, no investigator review, no operation
 
 
 def journal_fit_text() -> str:
-    return """# Journal fitness — Expert Systems with Applications
+    return """# Journal fitness — Journal of Intelligent Information Systems
 
-Target: **Expert Systems with Applications** (Elsevier), subscription route (no APC if Gold Open Access is declined).
+Target: **Journal of Intelligent Information Systems** (Springer Nature), subscription route (no APC if Open Choice is declined).
 
-Prior rejection: **Safety Science** manuscript SAFETY-D-26-05467 (16 December 2026) — scope mismatch. Do not resubmit to Safety Science without an aims quote that explicitly covers NTSB language-model field matching.
+Prior rejection: **Safety Science** manuscript SAFETY-D-26-05467 (16 December 2026) — scope mismatch. The canonical submission pack lives in the Project Library under `docs/articles/4-RESUB-DEC16/avguard/`.
 
-This branch: a language model was run on a sample of public NTSB narratives. Claims are the values it stated, checked against structured fields on the same record. That is an intelligent-systems application with measured error rates on public data, which fits ESWA’s stated focus on expert and intelligent systems applied in industry and government.
+This branch: a language model was run on a sample of public NTSB narratives. Claims are the values it stated, checked against structured fields on the same record. That is an information-systems evaluation with measured error rates on public data.
 
 The cutoff rule is implemented in code for aggregation; it is not described in the README, abstract, or `docs/REGISTRATION.md`.
 

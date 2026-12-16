@@ -75,7 +75,31 @@ def normalize_value(field: str, value) -> str:
     mapped = _ALIASES[field].get(text)
     if mapped in FIELDS[field]:
         return mapped
-    return "unknown"
+    allowed = FIELDS[field]
+    if field in ("injury", "weather"):
+        upper = text.upper()
+        if upper in allowed:
+            return upper
+    elif text in allowed:
+        return text
+    # Non-empty answer that is not a known code: count as answered (usually a mismatch).
+    return text
+
+
+def _fields_from_text(text: str) -> dict | None:
+    out: dict[str, str] = {}
+    for field in FIELDS:
+        for pattern in (
+            rf'"{field}"\s*:\s*"([^"]*)"',
+            rf"(?m){field}\s*:\s*\"([^\"]*)\"",
+            rf'"{field}"\s*:\s*([A-Za-z]+)',
+            rf"(?m){field}\s*:\s*([A-Za-z]+)",
+        ):
+            match = re.search(pattern, text, flags=re.IGNORECASE)
+            if match:
+                out[field] = match.group(1).strip()
+                break
+    return out if out else None
 
 
 def parse_reply(raw: str) -> dict | None:
@@ -84,13 +108,17 @@ def parse_reply(raw: str) -> dict | None:
     if fence:
         text = fence.group(1)
     start, end = text.find("{"), text.rfind("}")
-    if start < 0 or end <= start:
-        return None
-    try:
-        obj = json.loads(text[start : end + 1])
-    except json.JSONDecodeError:
-        return None
-    return obj if isinstance(obj, dict) else None
+    obj = None
+    if start >= 0 and end > start:
+        try:
+            parsed = json.loads(text[start : end + 1])
+            if isinstance(parsed, dict):
+                obj = parsed
+        except json.JSONDecodeError:
+            obj = None
+    if obj is None:
+        obj = _fields_from_text(text)
+    return obj
 
 
 def claims_from_reply(raw: str) -> list[dict]:

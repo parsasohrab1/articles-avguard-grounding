@@ -3,3 +3,5 @@ scikit-learn
 access-parser
 pytest
 ruff
+# Optional: pip install -e ".[figures]" for scripts/make_figures.py
+# Optional: pip install -e ".[llm]" to re-run scripts/call_llm.py without Anthropic API key

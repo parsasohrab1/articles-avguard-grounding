@@ -20,25 +20,25 @@ python scripts/run_experiment.py
 
 Corpus: 27443 NTSB pre-2008 records, years 1974–2007. Language model `Qwen/Qwen2.5-0.5B-Instruct` on a random sample of 200 narratives (seed 0). Narratives sent to the model were cut at 3000 characters; 66 sample rows were longer than that. Reply digest `b743d137dd01`.
 
-Of 800 field slots, 669 were answered and 131 were abstentions. Among answered claims, 350 matched and 319 did not (52.3% matched).
+Of 800 field slots, 795 were answered and 5 were abstentions. Among answered claims, 358 matched and 437 did not (45.0% matched).
 
 | field | slots | answered | matched | mismatched | abstained | match rate among answered |
 |---|---:|---:|---:|---:|---:|---:|
-| injury | 200 | 197 | 115 | 82 | 3 | 58.4% |
-| weather | 200 | 187 | 149 | 38 | 13 | 79.7% |
-| light | 200 | 88 | 74 | 14 | 112 | 84.1% |
-| midair | 200 | 197 | 12 | 185 | 3 | 6.1% |
+| injury | 200 | 200 | 117 | 83 | 0 | 58.5% |
+| weather | 200 | 197 | 152 | 45 | 3 | 77.2% |
+| light | 200 | 198 | 77 | 121 | 2 | 38.9% |
+| midair | 200 | 200 | 12 | 188 | 0 | 6.0% |
 
 Support scores use a 60/20/20 split of the same sample (train 120, calibration 40, held-out 40). A cutoff is reported only when the calibration split has at least 20 mismatched claims for that field. Target level for that cutoff: alpha = 0.05.
 
 | field | status | mismatched in calibration | false-accept on held-out | true-accept on held-out | mean score matched | mean score mismatched |
 |---|---|---:|---:|---:|---:|---:|
 | injury | not_estimated | 16 | n/a | n/a | 0.608 | 0.168 |
-| weather | not_estimated | 8 | n/a | n/a | 0.902 | 0.058 |
-| light | not_estimated | 2 | n/a | n/a | 0.889 | 0.822 |
+| weather | not_estimated | 11 | n/a | n/a | 0.902 | 0.050 |
+| light | estimated | 24 | 0.0% | 10.5% | 0.889 | 0.082 |
 | midair | estimated | 38 | 0.0% | 100.0% | 0.991 | 0.009 |
 
-For midair, 0.0% of 37 mismatched held-out claims were above the cutoff, and 100.0% of 3 matched claims were.
+Across 2 fields with enough mismatched calibration claims, the held-out share of mismatched claims above the cutoff ranged from 0.0% to 0.0%.
 
 Full numbers: `outputs/results.json`, rebuilt by `python scripts/run_experiment.py`.
 

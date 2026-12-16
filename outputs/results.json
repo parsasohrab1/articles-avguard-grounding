@@ -19,43 +19,43 @@
  },
  "claims": {
   "n_slots": 800,
-  "n_answered": 669,
-  "n_abstain": 131,
-  "n_match": 350,
-  "n_mismatch": 319,
-  "match_rate_answered": 0.523169,
+  "n_answered": 795,
+  "n_abstain": 5,
+  "n_match": 358,
+  "n_mismatch": 437,
+  "match_rate_answered": 0.450314,
   "by_field": {
    "injury": {
     "n": 200,
-    "n_answered": 197,
-    "n_abstain": 3,
-    "n_match": 115,
-    "n_mismatch": 82,
-    "match_rate_answered": 0.583756
+    "n_answered": 200,
+    "n_abstain": 0,
+    "n_match": 117,
+    "n_mismatch": 83,
+    "match_rate_answered": 0.585
    },
    "weather": {
     "n": 200,
-    "n_answered": 187,
-    "n_abstain": 13,
-    "n_match": 149,
-    "n_mismatch": 38,
-    "match_rate_answered": 0.796791
+    "n_answered": 197,
+    "n_abstain": 3,
+    "n_match": 152,
+    "n_mismatch": 45,
+    "match_rate_answered": 0.771574
    },
    "light": {
     "n": 200,
-    "n_answered": 88,
-    "n_abstain": 112,
-    "n_match": 74,
-    "n_mismatch": 14,
-    "match_rate_answered": 0.840909
+    "n_answered": 198,
+    "n_abstain": 2,
+    "n_match": 77,
+    "n_mismatch": 121,
+    "match_rate_answered": 0.388889
    },
    "midair": {
     "n": 200,
-    "n_answered": 197,
-    "n_abstain": 3,
+    "n_answered": 200,
+    "n_abstain": 0,
     "n_match": 12,
-    "n_mismatch": 185,
-    "match_rate_answered": 0.060914
+    "n_mismatch": 188,
+    "match_rate_answered": 0.06
    }
   }
  },
@@ -82,11 +82,11 @@
    "weather": {
     "status": "not_estimated",
     "reason": "fewer than 20 mismatched calibration claims",
-    "n_false_cal": 8,
-    "n_false_test": 6,
+    "n_false_cal": 11,
+    "n_false_test": 7,
     "n_true_test": 32,
     "mean_score_true_test": 0.901533,
-    "mean_score_false_test": 0.057755,
+    "mean_score_false_test": 0.049504,
     "alpha": 0.05,
     "threshold": null,
     "false_accept": null,
@@ -95,19 +95,19 @@
     "flagged_true": null
    },
    "light": {
-    "status": "not_estimated",
-    "reason": "fewer than 20 mismatched calibration claims",
-    "n_false_cal": 2,
-    "n_false_test": 2,
+    "status": "estimated",
+    "reason": "",
+    "n_false_cal": 24,
+    "n_false_test": 20,
     "n_true_test": 19,
     "mean_score_true_test": 0.888564,
-    "mean_score_false_test": 0.82235,
+    "mean_score_false_test": 0.082235,
     "alpha": 0.05,
-    "threshold": null,
-    "false_accept": null,
-    "true_accept": null,
-    "flagged_false": null,
-    "flagged_true": null
+    "threshold": 0.93637,
+    "false_accept": 0.0,
+    "true_accept": 0.105263,
+    "flagged_false": 0.9,
+    "flagged_true": 0.0
    },
    "midair": {
     "status": "estimated",

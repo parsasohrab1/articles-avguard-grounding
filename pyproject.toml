@@ -8,6 +8,8 @@ dependencies = ["numpy", "scikit-learn"]
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
 data = ["access-parser"]
+figures = ["matplotlib"]
+llm = ["torch", "transformers"]
 
 [build-system]
 requires = ["setuptools"]

@@ -50,10 +50,10 @@ def _support_lines(results: dict) -> str:
         row = results["support"]["by_field"][name]
         label = f"{LABELS[name]} ({name})"
         if row["status"] != "estimated":
-            lines.append(
-                f"برای {label} سهم پذیرش نادرست ثبت نمی‌شود: "
-                f"ادعاهای نامنطبق کالیبراسیون {row['n_false_cal']} است و حداقل لازم {minimum}."
+            detail = row.get("reason") or (
+                f"ادعاهای نامنطبق کالیبراسیون {row['n_false_cal']} است و حداقل لازم {minimum}"
             )
+            lines.append(f"برای {label} سهم پذیرش نادرست ثبت نمی‌شود: {detail}.")
             continue
         lines.append(
             f"برای {label}، {_pct(row['false_accept'])} از {row['n_false_test']} "
